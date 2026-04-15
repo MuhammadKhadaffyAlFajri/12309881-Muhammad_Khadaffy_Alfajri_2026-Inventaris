@@ -66,16 +66,16 @@
                                 <td>{{ $lending->name }}</td>
                                 <td>{{ $lending->keterangan ?? '-' }}</td>
                                 <td>
-                                    {{ $lending->formatted_date }}
+                                    {{ \Carbon\Carbon::parse($lending->date)->format('d M Y, H:i') }}
                                 </td>
 
                                 <td>
                                     @if($lending->returned && $lending->return_date)
                                         <span class="badge rounded-pill shadow-sm text-info bg-transparent border border-info px-3 py-2 fw-normal">
-                                            {{ $lending->formatted_return_date }}
+                                            {{ \Carbon\Carbon::parse($lending->return_date)->format('d M Y, H:i') }}
                                         </span>
                                     @else
-                                        -
+                                        <span class="text-muted">-</span>
                                     @endif
                                 </td>
                                 <td class="text-center fw-semibold text-lowercase">
@@ -99,8 +99,8 @@
                                                     data-total="{{ $lending->total_lent }}"
                                                     data-name="{{ $lending->name }}"
                                                     data-ket="{{ $lending->keterangan ?? '-' }}"
-                                                    data-date="{{ $lending->formatted_date }}"
-                                                    data-return-date="{{ ($lending->returned && $lending->return_date) ? $lending->formatted_return_date : '-' }}"
+                                                    data-date="{{ \Carbon\Carbon::parse($lending->date)->format('d F Y, H:i') }}"
+                                                    data-return-date="{{ $lending->return_date ? \Carbon\Carbon::parse($lending->return_date)->format('d F Y, H:i') : '-' }}"
                                                     data-user="{{ $lending->user_name }}">Detail</button>
                                         @endif
                                     </div>

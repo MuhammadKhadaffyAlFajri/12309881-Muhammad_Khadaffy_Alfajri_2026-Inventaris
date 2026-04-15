@@ -29,7 +29,12 @@
 
                     <div class="mb-4">
                         <label for="date" class="form-label text-muted small fw-medium">Date</label>
-<input type="datetime-local" name="date" id="date" class="form-control form-control-lg border-opacity-25 @error('date') is-invalid @enderror" value="{{ old('date', date('Y-m-d\TH:i')) }}" required step="300">
+                        <input type="datetime-local" 
+                            name="date" 
+                            id="date" 
+                            class="form-control form-control-lg border-opacity-25 @error('date') is-invalid @enderror" 
+                            required 
+                            step="60">
                         @error('date')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -144,6 +149,20 @@
             }
         }
     });
+
+    // Set waktu sekarang sesuai lokal (WIB user)
+document.addEventListener('DOMContentLoaded', function () {
+    const now = new Date();
+
+    // Format ke YYYY-MM-DDTHH:MM
+    const formatted = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0') + 'T' +
+        String(now.getHours()).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+    document.getElementById('date').value = formatted;
+});
 
 </script>
 @endpush

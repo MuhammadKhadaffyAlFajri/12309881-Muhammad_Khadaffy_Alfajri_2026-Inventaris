@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Carbon\Carbon;
 
 class Lending extends Model
 {
@@ -26,20 +27,20 @@ class Lending extends Model
         return $this->belongsTo(Item::class);
     }
 
-    public function getFormattedDateAttribute(): string
+    public function getFormattedDateAttribute()
     {
-        if ($this->date && $this->date instanceof \Carbon\Carbon) {
-            return $this->date->tz('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y - H:i');
-        }
-        return '-';
+        return Carbon::parse($this->date)
+            ->timezone('Asia/Jakarta')
+            ->format('d M Y H:i');
     }
 
-    public function getFormattedReturnDateAttribute(): string
+    public function getFormattedReturnDateAttribute()
     {
-        if ($this->return_date && $this->return_date instanceof \Carbon\Carbon) {
-            return $this->return_date->tz('Asia/Jakarta')->locale('id')->translatedFormat('l, d F Y - H:i');
-        }
-        return '-';
+        return $this->return_date 
+            ? Carbon::parse($this->return_date)
+                ->timezone('Asia/Jakarta')
+                ->format('d M Y H:i')
+            : '-';
     }
 
     protected $casts = [

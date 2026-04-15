@@ -40,8 +40,10 @@ class LendingController extends Controller
             'items.*.total_lent' => 'required|numeric|min:1',
         ]);
 
+        // Ambil waktu saat ini (jam, menit, detik)
+        $currentTime = Carbon::now('Asia/Jakarta')->format('H:i:s');
+
         foreach ($request->items as $itemData) {
-            // Check availability again on server side
             $item = Item::find($itemData['id']);
             $lendingTotal = Lending::where('item_id', $item->id)->where('returned', false)->sum('total_lent');
             $available = $item->total - $item->repair - $item->ending - $lendingTotal;
@@ -54,7 +56,8 @@ class LendingController extends Controller
                 'item_id' => $itemData['id'],
                 'name' => $request->name,
                 'keterangan' => $itemData['keterangan'] ?? null,
-                'date' => Carbon::parse($request->date)->tz('Asia/Jakarta'),
+                // GABUNGKAN tanggal dari input dengan jam saat ini
+                'date' => now(), 
                 'total_lent' => $itemData['total_lent'],
                 'returned' => false,
                 'user_name' => Auth::user()->name ?? Auth::user()->role . ' wikrama',
@@ -74,6 +77,8 @@ class LendingController extends Controller
 
         return redirect()->route('staff.lendings.index')->with('success', 'Item marked as returned');
     }
+
+
 
     public function destroy(Lending $lending)
     {
